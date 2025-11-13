@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — Furniro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">Furniro</span></a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="shop.html">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Search" title="Search">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="icon-btn" aria-label="Account" title="Account">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Cart" title="Cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 12.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb bar -->
+  <section class="toolbar-wrap">
+    <div class="container breadcrumb-bar">
+      <p class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>Loading...</span></p>
+    </div>
+  </section>
+
+  <!-- Product top -->
+  <main class="container product-detail">
+    <div class="gallery">
+      <div class="thumbs">
+        <!-- Thumbnails will be populated by JavaScript -->
+      </div>
+      <div class="main-img">
+        <img src="" alt="Loading product..." id="main-product-image"/>
+      </div>
+    </div>
+
+    <div class="info">
+      <h1 class="pd-title">Loading...</h1>
+      <div class="price">Loading...</div>
+      <div class="rating-row">
+        <div class="stars" aria-label="4.5 out of 5 stars">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#F2C94C"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.172L12 18.896 4.664 23.169l1.402-8.172L.132 9.21l8.2-1.192L12 .587z"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#F2C94C"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.172L12 18.896 4.664 23.169l1.402-8.172L.132 9.21l8.2-1.192L12 .587z"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#F2C94C"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.172L12 18.896 4.664 23.169l1.402-8.172L.132 9.21l8.2-1.192L12 .587z"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#F2C94C"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.172L12 18.896 4.664 23.169l1.402-8.172L.132 9.21l8.2-1.192L12 .587z"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#ddd"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.172L12 18.896 4.664 23.169l1.402-8.172L.132 9.21l8.2-1.192L12 .587z"/></svg>
+        </div>
+        <span class="reviews">5 Customer Reviews</span>
+      </div>
+      <p class="short">Loading product description...</p>
+
+      <div class="swatches">
+        <div class="label">Color</div>
+        <div class="colors">
+          <span class="swatch" style="--sw:#8f9fb3"></span>
+          <span class="swatch active" style="--sw:#23395d"></span>
+          <span class="swatch" style="--sw:#c49a3a"></span>
+        </div>
+      </div>
+
+      <div class="sizes">
+        <div class="label">Size</div>
+        <div class="size-chips">
+          <span class="chip">S</span>
+          <span class="chip active">M</span>
+          <span class="chip">L</span>
+          <span class="chip">XL</span>
+        </div>
+      </div>
+
+      <div class="buy-row">
+        <label class="qty">
+          <span>Qty</span>
+          <input type="number" min="1" value="1" />
+        </label>
+        <a href="#" class="btn btn-primary">Add To Cart</a>
+        <a href="#" class="btn btn-dark btn-ghostish">Compare</a>
+      </div>
+
+      <ul class="meta">
+        <li><span>SKU</span> : SS001</li>
+        <li><span>Category</span> : Sofas, Chairs, Home, Shop</li>
+        <li><span>Tags</span> : Sofa, Chair, Modern, New</li>
+        <li><span>Share</span> : <span class="share-icons">◯ ◯ ◯</span></li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Tabs section -->
+  <section class="container pd-tabs">
+    <div class="tabs">
+      <span class="tab active">Description</span>
+      <span class="tab">Additional Information</span>
+      <span class="tab">Reviews [5]</span>
+    </div>
+    <div class="tab-content">
+      <p>Embracing the raw, unvarnished spirit of Nordic minimalism, the Asgaard sofa offers supreme seating comfort. Use the removable covers to keep it spotless. Upgrade the arms, and rotate the chaise to the other end.</p>
+      <p>Design notes: The clean-lined silhouette highlights the elevated wood underframe. Seating has the perfect sink-in feel, striking the balance between soft and supportive. Stain-resistant fabric helps extend the life of the sofa.</p>
+    </div>
+  </section>
+
+  <!-- Related products -->
+  <section class="container related">
+    <h2 class="rel-title">Related Products</h2>
+    <div class="product-grid">
+      <!-- Related products will be loaded here by product-detail.js -->
+      <p>Loading related products...</p>
+    </div>
+    <div class="center">
+      <a class="btn btn-ghost show-more" href="shop.html">Show More</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="logo-mark">Furniro</span></a>
+        <p>400 University Drive Suite 200 Coral Gables, FL 33134 USA</p>
+      </div>
+      <div class="foot-col">
+        <h4>Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Payment Options</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Privacy Policies</a></li>
+        </ul>
+      </div>
+      <div class="foot-news">
+        <h4>Newsletter</h4>
+        <form class="newsletter" action="#" method="post">
+          <input type="email" placeholder="Enter Your Email Address" aria-label="Email address" />
+          <button type="submit" class="btn btn-ghost">Subscribe</button>
+        </form>
+    </div>
+    <div class="container foot-bottom">
+      <p>2025 © Furniro. All rights reserved</p>
+    </div>
+  </footer>
+  <script src="product-detail.js"></script>
+</body>
+</html>
