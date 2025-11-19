@@ -1,0 +1,106 @@
+<div class="container admin-container">
+    <h1>Edit Product</h1>
+
+    <form id="edit-product-form" class="admin-form">
+        <input type="hidden" id="product-id" value="<%= product._id %>">
+
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" name="name" value="<%= product.name %>" required />
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" required><%= product.description %></textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Price</label>
+                <input type="number" name="price" value="<%= product.price %>" required />
+            </div>
+            <div class="form-group">
+                <label>Old Price (Optional)</label>
+                <input type="number" name="oldPrice" value="<%= product.oldPrice %>" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" name="image" value="<%= product.image %>" required />
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Badge Text (e.g. New, -30%)</label>
+                <input type="text" name="badge" value="<%= product.badge %>" />
+            </div>
+            <div class="form-group">
+                <label>Badge Type (new/sale)</label>
+                <select name="badgeType">
+                    <option value="">None</option>
+                    <option value="new" <%=product.badgeType==='new' ? 'selected' : '' %>>New</option>
+                    <option value="sale" <%=product.badgeType==='sale' ? 'selected' : '' %>>Sale</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Product</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('edit-product-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('product-id').value;
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+
+        const res = await fetch(`/api/products/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+            window.location.href = '/admin/products';
+        } else {
+            alert('Error updating product');
+        }
+    });
+</script>
+
+<style>
+    .admin-form {
+        max-width: 600px;
+        margin-top: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .form-row .form-group {
+        flex: 1;
+    }
+</style>

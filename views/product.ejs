@@ -1,0 +1,134 @@
+<section class="toolbar-wrap">
+  <div class="container breadcrumb-bar">
+    <p class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/shop">Shop</a> <span>/</span>
+      <%= product.name %>
+    </p>
+  </div>
+</section>
+
+<main class="container product-detail">
+  <div class="gallery">
+    <div class="thumbs">
+      <!-- Thumbnails could be dynamic if we had multiple images -->
+      <img src="<%= product.image %>" alt="<%= product.name %>" class="active" />
+    </div>
+    <div class="main-img">
+      <img src="<%= product.image %>" alt="<%= product.name %>" id="main-product-image" />
+    </div>
+  </div>
+
+  <div class="info">
+    <h1 class="pd-title">
+      <%= product.name %>
+    </h1>
+    <div class="price">Rs <%= product.price.toFixed(2) %>
+    </div>
+    <div class="rating-row">
+      <div class="stars" aria-label="4.5 out of 5 stars">
+        <% for(let i=0; i<4; i++) { %>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#F2C94C">
+            <path
+              d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.172L12 18.896 4.664 23.169l1.402-8.172L.132 9.21l8.2-1.192L12 .587z" />
+          </svg>
+          <% } %>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="#ddd">
+              <path
+                d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.402 8.172L12 18.896 4.664 23.169l1.402-8.172L.132 9.21l8.2-1.192L12 .587z" />
+            </svg>
+      </div>
+      <span class="reviews">5 Customer Reviews</span>
+    </div>
+    <p class="short">
+      <%= product.description %>
+    </p>
+
+    <div class="swatches">
+      <div class="label">Color</div>
+      <div class="colors">
+        <span class="swatch" style="--sw:#8f9fb3"></span>
+        <span class="swatch active" style="--sw:#23395d"></span>
+        <span class="swatch" style="--sw:#c49a3a"></span>
+      </div>
+    </div>
+
+    <div class="sizes">
+      <div class="label">Size</div>
+      <div class="size-chips">
+        <span class="chip">S</span>
+        <span class="chip active">M</span>
+        <span class="chip">L</span>
+        <span class="chip">XL</span>
+      </div>
+    </div>
+
+    <div class="buy-row">
+      <label class="qty">
+        <span>Qty</span>
+        <input type="number" min="1" value="1" id="qty-input" />
+      </label>
+      <button id="add-to-cart-btn" class="btn btn-primary" data-id="<%= product._id %>" data-name="<%= product.name %>"
+        data-price="<%= product.price %>">Add To Cart</button>
+      <a href="#" class="btn btn-dark btn-ghostish">Compare</a>
+    </div>
+
+    <ul class="meta">
+      <li><span>SKU</span> : SS00<%= product._id.toString().substring(0, 4) %>
+      </li>
+      <li><span>Category</span> : Sofas, Chairs, Home, Shop</li>
+      <li><span>Tags</span> : Sofa, Chair, Modern, New</li>
+      <li><span>Share</span> : <span class="share-icons">◯ ◯ ◯</span></li>
+    </ul>
+  </div>
+</main>
+
+<section class="container pd-tabs">
+  <div class="tabs">
+    <span class="tab active">Description</span>
+    <span class="tab">Additional Information</span>
+    <span class="tab">Reviews [5]</span>
+  </div>
+  <div class="tab-content">
+    <p>Embracing the raw, unvarnished spirit of Nordic minimalism, the Asgaard sofa offers supreme seating comfort. Use
+      the removable covers to keep it spotless. Upgrade the arms, and rotate the chaise to the other end.</p>
+    <p>Design notes: The clean-lined silhouette highlights the elevated wood underframe. Seating has the perfect sink-in
+      feel, striking the balance between soft and supportive. Stain-resistant fabric helps extend the life of the sofa.
+    </p>
+  </div>
+</section>
+
+<section class="container related">
+  <h2 class="rel-title">Related Products</h2>
+  <div class="product-grid">
+    <% relatedProducts.forEach(p=> { %>
+      <article class="product-card">
+        <% if(p.badge) { %>
+          <span class="badge <%= p.badgeType === 'sale' ? 'badge-sale' : '' %>">
+            <%= p.badge %>
+          </span>
+          <% } %>
+            <button class="wish" aria-label="Add to wishlist">❤</button>
+            <img src="<%= p.image %>" alt="<%= p.name %>" />
+            <div class="card-body">
+              <h3 class="title">
+                <%= p.name %>
+              </h3>
+              <p class="desc">
+                <%= p.description %>
+              </p>
+              <div class="price-row">
+                <span class="price">Rs <%= p.price.toFixed(2) %></span>
+                <% if(p.oldPrice) { %>
+                  <span class="old-price">Rs <%= p.oldPrice.toFixed(2) %></span>
+                  <% } %>
+              </div>
+            </div>
+            <a href="/product/<%= p._id %>" class="add-bar">View Details</a>
+      </article>
+      <% }) %>
+  </div>
+  <div class="center">
+    <a class="btn btn-ghost show-more" href="/shop">Show More</a>
+  </div>
+</section>
+
+<script src="/js/product-interaction.js"></script>

@@ -1,0 +1,54 @@
+<section class="page-hero shop-hero">
+  <img class="page-hero-bg" width="100%" height="auto"
+    src="https://plus.unsplash.com/premium_photo-1661777938520-110b62a5537f?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bGl2aW5nJTIwcm9vbXxlbnwwfDB8MHx8fDA%3D"
+    alt="Shop banner" />
+  <div class="page-hero-overlay"></div>
+  <div class="container page-hero-content">
+    <h1>Shop</h1>
+    <p class="breadcrumb"><a href="/">Home</a> <span>/</span> Shop</p>
+  </div>
+</section>
+
+<section class="products">
+  <div class="container">
+
+    <div class="toolbar">
+      <div class="filter-area">
+        <button id="filter-btn" class="btn btn-ghost">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          Filter
+        </button>
+        <input type="text" id="search-input" placeholder="Search products..." class="search-input" />
+      </div>
+      <div class="sort-area">
+        <label>Sort by</label>
+        <select id="sort-select">
+          <option value="default">Default</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="shop-products-grid">
+      <div class="loading">Loading products...</div>
+    </div>
+
+    <div class="pagination" id="shop-pagination">
+      <!-- Pagination will be handled by JS -->
+    </div>
+  </div>
+</section>
+
+<script src="/js/shop.js"></script>

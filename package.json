@@ -1,0 +1,31 @@
+{
+  "name": "furniture-project-ecom",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maheshwarisharman/webdev_furniture_project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/maheshwarisharman/webdev_furniture_project/issues"
+  },
+  "homepage": "https://github.com/maheshwarisharman/webdev_furniture_project#readme",
+  "description": "",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "mongoose": "^8.20.0",
+    "nodemon": "^3.1.11"
+  }
+}

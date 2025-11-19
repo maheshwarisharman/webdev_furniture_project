@@ -1,0 +1,122 @@
+<div class="container admin-container">
+    <header class="admin-header">
+        <h1>Orders</h1>
+    </header>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% orders.forEach(order=> { %>
+                    <tr>
+                        <td>
+                            <%= order._id.toString().substring(0, 8) %>...
+                        </td>
+                        <td>
+                            <strong>
+                                <%= order.customer.name %>
+                            </strong><br>
+                            <small>
+                                <%= order.customer.email %>
+                            </small>
+                        </td>
+                        <td>
+                            <%= new Date(order.createdAt).toLocaleDateString() %>
+                        </td>
+                        <td>Rs <%= order.totalAmount.toFixed(2) %>
+                        </td>
+                        <td>
+                            <select class="status-select" data-id="<%= order._id %>">
+                                <option value="Pending" <%=order.status==='Pending' ? 'selected' : '' %>>Pending
+                                </option>
+                                <option value="Processing" <%=order.status==='Processing' ? 'selected' : '' %>
+                                    >Processing</option>
+                                <option value="Shipped" <%=order.status==='Shipped' ? 'selected' : '' %>>Shipped
+                                </option>
+                                <option value="Delivered" <%=order.status==='Delivered' ? 'selected' : '' %>>Delivered
+                                </option>
+                                <option value="Cancelled" <%=order.status==='Cancelled' ? 'selected' : '' %>>Cancelled
+                                </option>
+                            </select>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-dark view-btn"
+                                data-items='<%= JSON.stringify(order.items) %>'>View Items</button>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.status-select').forEach(select => {
+        select.addEventListener('change', async (e) => {
+            const id = e.target.dataset.id;
+            const status = e.target.value;
+
+            try {
+                const res = await fetch(`/api/orders/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+
+                if (res.ok) {
+                    e.target.style.borderColor = '#2ecc71';
+                    setTimeout(() => e.target.style.borderColor = '#ddd', 1000);
+                } else {
+                    alert('Failed to update status');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Network error');
+            }
+        });
+    });
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const items = JSON.parse(e.target.dataset.items);
+            alert('Items:\n' + JSON.stringify(items, null, 2));
+        });
+    });
+</script>
+
+<style>
+    .admin-container {
+        padding: 2rem 0;
+    }
+
+    .admin-header {
+        margin-bottom: 2rem;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    .status-select {
+        padding: 0.5rem;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+    }
+</style>

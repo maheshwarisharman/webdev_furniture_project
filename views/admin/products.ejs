@@ -1,0 +1,87 @@
+<div class="container admin-container">
+    <header class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <a href="/admin/add-product" class="btn btn-primary">Add New Product</a>
+    </header>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% products.forEach(product=> { %>
+                    <tr>
+                        <td><img src="<%= product.image %>" alt="<%= product.name %>" width="50"></td>
+                        <td>
+                            <%= product.name %>
+                        </td>
+                        <td>Rs <%= product.price %>
+                        </td>
+                        <td>Furniture</td>
+                        <td>
+                            <a href="/admin/edit-product/<%= product._id %>" class="btn btn-sm btn-dark">Edit</a>
+                            <button class="btn btn-sm btn-danger delete-btn"
+                                data-id="<%= product._id %>">Delete</button>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            if (confirm('Are you sure?')) {
+                const id = btn.dataset.id;
+                const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+                if (res.ok) window.location.reload();
+                else alert('Failed to delete');
+            }
+        });
+    });
+</script>
+
+<style>
+    .admin-container {
+        padding: 2rem 0;
+    }
+
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    .btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .btn-danger {
+        background: #e74c3c;
+        color: white;
+        border: none;
+    }
+</style>
